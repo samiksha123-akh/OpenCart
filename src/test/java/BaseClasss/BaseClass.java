@@ -6,9 +6,6 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.Properties;
-
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
@@ -27,17 +24,13 @@ import org.testng.annotations.Optional;
 
 public class BaseClass {
     public WebDriver driver;
-    public Logger logger;  //for log4j
+   
 	 fileUtility FU = new fileUtility();
 
  
 //1) yaha properties file se le rhe h browser ka value
 //	    public void setupBrowser() throws IOException{
-//		 
-//
 //		 String browser = FU.getDataFromPropertiesFile("browser");
-//
-//
 //
 //		 if (browser.equalsIgnoreCase("chrome")) {
 //
@@ -55,27 +48,63 @@ public class BaseClass {
 //
 //	     }
 //2)  yaha xmal se le rhe h browser ka valuee...abhi tk do tarike se browser value liy h ek properties se ekxml se
+
 @Parameters("browser")
-@BeforeClass(groups="smoke")
-public void setupBrowser(String browser)
-{
-    if (browser.equalsIgnoreCase("chrome"))
-    {
+@BeforeClass(groups = "smoke")
+public void setupBrowser(@Optional("") String browserFromXML) throws IOException {
+
+    // First priority: Maven CMD
+    String browser = System.getProperty("browser");
+
+    // Second priority: TestNG XML
+    if (browser == null || browser.trim().isEmpty()) {
+        browser = browserFromXML;
+    }
+
+    // Third priority: Properties file
+    if (browser == null || browser.trim().isEmpty()) {
+        browser = FU.getDataFromPropertiesFile("browser");
+    }
+
+    System.out.println("Browser selected: " + browser);
+
+    if (browser.equalsIgnoreCase("chrome")) {
         driver = new ChromeDriver();
     }
-    else if (browser.equalsIgnoreCase("firefox"))
-    {
+    else if (browser.equalsIgnoreCase("firefox")) {
         driver = new FirefoxDriver();
     }
-    else
-    {
+    else if (browser.equalsIgnoreCase("edge")) {
+        driver = new EdgeDriver();
+    }
+    else {
         throw new IllegalArgumentException(
-            "Invalid browser name: " + browser
-        );
+            "Invalid browser name: " + browser);
     }
 
     driver.manage().window().maximize();
 }
+
+//@BeforeClass(groups="smoke")
+//public void setupBrowser(String browser)
+//{
+//    if (browser.equalsIgnoreCase("chrome"))
+//    {
+//        driver = new ChromeDriver();
+//    }
+//    else if (browser.equalsIgnoreCase("firefox"))
+//    {
+//        driver = new FirefoxDriver();
+//    }
+//    else
+//    {
+//        throw new IllegalArgumentException(
+//            "Invalid browser name: " + browser
+//        );
+//    }
+//
+//    driver.manage().window().maximize();
+//}
 
 	 @BeforeMethod(groups="smoke")
 	 public void urlLaunch() throws IOException
