@@ -1,6 +1,6 @@
 package testCases;
 
-public class TC_004_addToCartTest {
+public class TC_004_addToCart {
 
 	public void addToCartt()
 	{

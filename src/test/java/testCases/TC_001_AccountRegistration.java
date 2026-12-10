@@ -9,7 +9,7 @@ import pageObjects.HomePage;
 import utilities.javaUtility;
 import BaseClasss.BaseClass; 
 
-public class TC_001_AccountRegistrationTest extends BaseClass {
+public class TC_001_AccountRegistration extends BaseClass {
    
 
     @Test
