@@ -31,7 +31,7 @@ public class TC_001_AccountRegistration extends BaseClass {
                 new AccountRegistrationPage(driver);
         
 
-        repage.setFirstName("samikshaa");
+        repage.setFirstName("samikshaaa");
         Thread.sleep(1000);
 
         repage.setLastName("mishra");
