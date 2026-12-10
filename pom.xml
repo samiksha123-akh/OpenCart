@@ -16,6 +16,8 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.source>1.8</maven.compiler.source>
     <maven.compiler.target>1.8</maven.compiler.target>
+      <suiteXmlFile>testng.xml</suiteXmlFile>
+
   </properties>
 <!-- Source: https://mvnrepository.com/artifact/org.apache.poi/poi -->
   <dependencies>
@@ -88,6 +90,7 @@
   </dependencies>
 
   <build>
+  
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
@@ -95,10 +98,39 @@
         <version>3.0.0-M5</version>
         <configuration>
         <suiteXmlFiles>
-        <uiteXmlFile>testng.xml</uiteXmlFile>
+        <suiteXmlFile>${suiteXmlFile}</suiteXmlFile>
         </suiteXmlFiles>
         </configuration>
       </plugin>
     </plugins>
   </build>
+  
+    <profiles>
+
+        <!-- Cross Browser Profile -->
+        <profile>
+            <id>cross-browser</id>
+            <properties>
+                <suiteXmlFile>cross-browser.xml</suiteXmlFile>
+            </properties>
+        </profile>
+
+        <!-- Parallel Execution Profile -->
+        <profile>
+            <id>parallel</id>
+            <properties>
+                <suiteXmlFile>parallel.xml</suiteXmlFile>
+            </properties>
+        </profile>
+
+        <!-- Smoke Testing Profile -->
+        <profile>
+            <id>smoke</id>
+            <properties>
+                <suiteXmlFile>smokegroup.xml</suiteXmlFile>
+            </properties>
+        </profile>
+
+    </profiles>
+
 </project>
