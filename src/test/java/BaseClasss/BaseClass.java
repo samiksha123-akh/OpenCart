@@ -111,8 +111,9 @@ public void setupBrowser(@Optional("") String browserFromXML) throws IOException
 	 {
 		 String url = FU.getDataFromPropertiesFile("url");
 		 System.out.println("url:"+driver.getCurrentUrl());
- 
-		 
+ //getting environment variables from jenkins...
+		 String buildnum=System.getenv("BUILD_NUMBER");		 
+		 String WORKSPACE=System.getenv("WORKSPACE");		 
 	  
 
 
