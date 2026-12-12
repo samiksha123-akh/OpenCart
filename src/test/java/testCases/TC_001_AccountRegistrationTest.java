@@ -25,22 +25,22 @@ public class TC_001_AccountRegistrationTest extends BaseClass {
         HomePage hp = new HomePage(driver);
         javaUtility jutil = new javaUtility();
 
-        Thread.sleep(8000);
+        Thread.sleep(2000);
 
         hp.clickOnMyAccountButton();
-        Thread.sleep(8000);
+        Thread.sleep(2000);
 
         hp.clickRegister();
-        Thread.sleep(8000);
+        Thread.sleep(200);
 
         AccountRegistrationPage repage =
                 new AccountRegistrationPage(driver);
 
         repage.setFirstName("samikshaaa");
-        Thread.sleep(1000);
+        Thread.sleep(700);
 
         repage.setLastName("mishra");
-        Thread.sleep(1000);
+        Thread.sleep(700);
 
         repage.setEmail(
                 "sam" + jutil.getRandomNumber() + "@gmail.com"
@@ -48,7 +48,7 @@ public class TC_001_AccountRegistrationTest extends BaseClass {
 
         // repage.setTelephone("3423686549");
 
-        Thread.sleep(1000);
+        Thread.sleep(800);
 
         repage.setPassword("admin123");
 
