@@ -82,5 +82,7 @@ public class TC_001_AccountRegistrationTest extends BaseClass {
         Thread.sleep(2000);
 
         repage.clickContinue();
+        System.out.println("registration validation passed!");   
+
     }
 }
